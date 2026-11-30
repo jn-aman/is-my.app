@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "xintiaoobao"
+  },
+  "description": "Personal self-hosted server for my own apps",
+  "records": {
+    "A": [
+      "180.76.60.108"
+    ]
+  }
+}
