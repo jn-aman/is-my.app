@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "dual-bloom"
+  },
+  "description": "My website",
+  "records": {
+    "A": ["15.204.230.53"]
+  },
+  "proxied": true
+}
