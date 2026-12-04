@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "ramy91",
+    "email": "ramygharib1991@gmail.com"
+  },
+  "description": "my personal site",
+  "records": {
+    "A": ["34.56.45.151"]
+  },
+  "proxied": true
+}

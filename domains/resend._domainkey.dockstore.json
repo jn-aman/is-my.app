@@ -1,0 +1,8 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": { "github": "ramy91" },
+  "description": "Resend DKIM",
+  "records": {
+    "TXT": "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC3LcixlMWMI1o1rAqo8q7vdBUiosT3lt97IOfPi0PIgVCgLtHxn8KMsFa6H9JSFnbM94xIaV5aFFvl9W1+71hLWshyVyt/inNVkGSuVXQOTNSaDb7MIYs1zKmWbAntOfDeixSlIWIerW6VoEmvNOuZjf6pkHsMFvhjGsZL48aq6wIDAQAB"
+  }
+}
