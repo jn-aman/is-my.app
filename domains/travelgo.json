@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "IbrohimImomov"
+  },
+  "description": "Travel World travel booking website",
+  "records": {
+    "CNAME": "travel-world-2mes.onrender.com"
+  }
+}
