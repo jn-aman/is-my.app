@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "lucaxspill-blip"
+  },
+  "description": "Buskor - Plataforma de prospecção empresarial",
+  "records": {
+    "CNAME": "buskor.buskor.workers.dev"
+  }
+}
