@@ -1,0 +1,10 @@
+{
+  "owner": {
+    "github": "DruvaKanna"
+  },
+  "description": "Chat Chat Live messaging app",
+  "records": {
+    "CNAME": "custom-domains.chatgpt.site"
+  },
+  "proxied": false
+}

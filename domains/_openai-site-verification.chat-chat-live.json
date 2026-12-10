@@ -1,0 +1,9 @@
+{
+  "owner": {
+    "github": "DruvaKanna"
+  },
+  "description": "Domain verification for Chat Chat Live",
+  "records": {
+    "TXT": "openai-site-verification=M0-w5SGEcHoKsjJz9-xUjGCyeb_N5SFF6ostCqKGIS8"
+  }
+}
