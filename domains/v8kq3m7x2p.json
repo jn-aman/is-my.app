@@ -1,0 +1,14 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "360zw-bot"
+  },
+  "description": "Mail forwarding",
+  "records": {
+    "MX": [
+      { "target": "mx1.forwardemail.net", "priority": 10 },
+      { "target": "mx2.forwardemail.net", "priority": 20 }
+    ],
+    "TXT": ["forward-email=h1q8z6ktq1@ae3650.xyz"]
+  }
+}
