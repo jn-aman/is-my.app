@@ -1,0 +1,9 @@
+{
+  "owner": {
+    "github": "andrewmkbuilds"
+  },
+  "description": "WarrantIt is a mobile app that helps users organise their purchases, receipts, and product warranties in one place.",
+  "records": {
+    "CNAME": "warrantit-website.myidandy17.workers.dev"
+  }
+}
