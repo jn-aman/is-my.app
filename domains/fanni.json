@@ -1,0 +1,11 @@
+{
+  "owner": {
+    "github": "AHMED-ADEL4"
+  },
+  "description": "Fanni is a study and exam app for students.",
+  "records": {
+    "CNAME": "631b1731c291eeb1.vercel-dns-017.com."
+  },
+  "proxied": false,
+  "vercel": "vc-domain-verify=fanni.is-my.app,fef6aee715b68db515f7"
+}
