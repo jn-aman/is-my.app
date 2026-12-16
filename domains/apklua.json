@@ -1,0 +1,6 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": { "github": "scriptsvoidrey", "email": "betaangelpro@gmail.com" },
+  "description": "APK LUA PRO: free web platform to build, edit and preview small Android apps in the browser",
+  "records": { "CNAME": "apklua.pages.dev" }
+}
