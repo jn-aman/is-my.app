@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": { "github": "aaravchour" },
+  "description": "PromptPad, a native external editor for writing prompts to coding agents",
+  "deploy": {
+    "repo": "aaravchour/PromptPad",
+    "branch": "main",
+    "output": "site"
+  }
+}
