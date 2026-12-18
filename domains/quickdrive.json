@@ -1,0 +1,9 @@
+{
+  "owner": {
+    "github": "Dhairya5607Y"
+  },
+  "description": "Web port of a game.",
+  "records": {
+    "CNAME": "quickdrive-web.dhariyasutariya.workers.dev"
+  }
+}
