@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "elowenmarsh",
+    "email": "elowenmarsh@muse.ai"
+  },
+  "description": "Emerging disciplines research site",
+  "records": {
+    "CNAME": "elowenmarsh.github.io"
+  }
+}
