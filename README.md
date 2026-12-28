@@ -133,7 +133,7 @@ flowchart LR
    - `CF_DNS_TOKEN` (DNS sync): Account > Cloudflare Pages > Read, Zone > DNS > Edit and Zone > Zone > Read on `is-my.app` only
    - `CF_DEPLOY_TOKEN` (hosted deploys and the website): Account > Cloudflare Pages > Edit, Zone > DNS > Edit and Zone > Zone > Read on `is-my.app` only
 3. Create a GitHub environment named `cloudflare` whose deployment branches are limited to `main`, and add the three tokens plus `CLOUDFLARE_ACCOUNT_ID` as environment secrets (not repository secrets). Jobs only get secrets when they run from `main`, and the jobs that build or install third-party code never reference the environment.
-4. Set the repository variable `AUTO_MERGE` to `true` to merge valid pull requests automatically (`records` and `deploy` PRs; PRs that touch anything outside `domains/` always wait for a maintainer).
+4. Set the repository variable `AUTO_MERGE` to `true` to merge valid pull requests automatically (`records` and `deploy` PRs; PRs that touch anything outside `domains/` always wait for a maintainer). Risky-looking claims are also held for a maintainer.
 5. Keep a ruleset on `main` that blocks force pushes and deletion.
 6. Cloudflare Pages permissions cannot be limited to single projects, so the safest setup is a Cloudflare account that holds only `is-my.app`.
 7. Remove any parking records at the apex before the first site deploy, or run once:

@@ -1,8 +1,10 @@
 // Validates a pull request for pull_request_target. Runs from the BASE checkout and only
 // reads the PR's files as data through the GitHub API; PR code is never executed.
 import { writeFileSync } from 'node:fs';
+import { posix } from 'node:path';
 import { Resolver } from 'node:dns/promises';
-import { loadRepo, validateAll, normHost, repoTreeProblems } from './lib/domains.mjs';
+import { loadRepo, validateAll, normHost, repoTreeProblems, withDeployDefaults } from './lib/domains.mjs';
+import { riskReasons, bulkReason, scanHtml, inspectSite } from './lib/risk.mjs';
 import { annotate, setOutput, appendSummary, isMain } from './lib/gha.mjs';
 
 export const MARKER = '<!-- is-my-app-bot -->';
@@ -124,7 +126,7 @@ function summarize(d) {
   return [Object.keys(r).join(', ') || '-', typeof target === 'string' ? target : '-'];
 }
 
-export function renderReport({ valid, mode, errors, warnings, changes, author, sha, zone, autoMerge = false }) {
+export function renderReport({ valid, mode, errors, warnings, changes, author, sha, zone, autoMerge = false, holds = [] }) {
   const lines = [MARKER, `### ${valid ? 'Validation passed' : 'Validation failed'}`, ''];
   lines.push(`Checked commit ${sha.slice(0, 7)} by @${author}.`, '');
   if (changes.length) {
@@ -140,7 +142,9 @@ export function renderReport({ valid, mode, errors, warnings, changes, author, s
   const list = (items) => [...items.slice(0, MAX_LISTED).map(fmt), ...(items.length > MAX_LISTED ? [`- ...and ${items.length - MAX_LISTED} more`] : [])];
   if (errors.length) lines.push('**Errors**', '', ...list(errors), '');
   if (warnings.length) lines.push('**Warnings**', '', ...list(warnings), '');
-  if (valid) {
+  if (valid && holds.length) {
+    lines.push('**Needs a manual look**', '', ...list(holds), '', 'A maintainer will review this PR before it is merged.');
+  } else if (valid) {
     lines.push(autoMerge && (mode === 'records' || mode === 'deploy')
       ? 'Everything looks good. This PR merges automatically, and your app goes live a few minutes later.'
       : 'Everything looks good. A maintainer will review this PR; changes go live a few minutes after merge.');
@@ -148,6 +152,43 @@ export function renderReport({ valid, mode, errors, warnings, changes, author, s
     lines.push('Please fix the errors above and push again; this check re-runs automatically.');
   }
   return lines.join('\n');
+}
+
+// What a claim would serve, or null when it has no web content (TXT or MX only).
+async function siteFor({ name, data }, zone) {
+  const { records, deploy } = data;
+  if (deploy) {
+    const d = withDeployDefaults(deploy);
+    const unchecked = (error) => ({ hosts: [], sensitive: [], error });
+    if (d.build) return unchecked('it is built from source');
+    const path = posix.join(d.root, d.output, 'index.html').split('/').map(encodeURIComponent).join('/');
+    const html = await gh(`/repos/${d.repo}/contents/${path}?ref=${encodeURIComponent(d.branch)}`, { raw: true, allow404: true });
+    if (html === null) return unchecked('no index.html');
+    const { title, sensitive, redirect } = scanHtml(html.slice(0, 256 * 1024));
+    const host = redirect && URL.canParse(redirect) ? normHost(new URL(redirect).hostname) : '';
+    const offSite = host && host !== zone && !host.endsWith(`.${zone}`);
+    return { hosts: [], title, sensitive, redirectsTo: offSite ? host : undefined };
+  }
+  const url = records.CNAME ? `https://${normHost(records.CNAME)}/`
+    : records.A ? `http://${records.A[0]}/`
+      : records.AAAA ? `http://[${records.AAAA[0]}]/` : null;
+  return url && inspectSite(url, { zone, fqdn: `${name}.${zone}` });
+}
+
+// Reasons to leave a valid PR for a maintainer. Fails closed: an error here is itself a reason.
+async function holdReasons({ changes, base, zone, accountAgeDays }) {
+  const failed = (name, e) => ({ name, message: `the automatic risk check failed: ${e.message}` });
+  const perChange = await Promise.all(changes.map(async (change) => {
+    if (change.status === 'removed') return [];
+    try {
+      const site = await siteFor(change, zone);
+      return riskReasons({ change, base, zone, site, accountAgeDays }).map((message) => ({ name: change.name, message }));
+    } catch (e) {
+      return [failed(change.name, e)];
+    }
+  }));
+  const bulk = bulkReason(changes);
+  return [...(bulk ? [{ name: null, message: bulk }] : []), ...perChange.flat()];
 }
 
 async function upsertComment(body) {
@@ -206,9 +247,10 @@ async function main() {
   if (pr.base.ref !== DEFAULT_BRANCH) errors.push({ name: null, message: `pull requests must target \`${DEFAULT_BRANCH}\`` });
   if (files.length >= COMPARE_LIMIT || tree?.truncated) errors.push({ name: null, message: `too many files changed (max ${COMPARE_LIMIT - 1})` });
 
+  let created;
   if (!isMaintainer && changes.length) {
     const user = await gh(`/users/${encodeURIComponent(author)}`);
-    const created = Date.parse(user.created_at);
+    created = Date.parse(user.created_at);
     if (changes.some((c) => c.status !== 'removed') && (Date.now() - created) / 86_400_000 < config.minAccountAgeDays) {
       errors.push({ name: null, message: `your GitHub account must be at least ${config.minAccountAgeDays} days old` });
     }
@@ -259,7 +301,15 @@ async function main() {
 
   const valid = errors.length === 0;
   const autoMerge = process.env.AUTO_MERGE === 'true';
-  const report = renderReport({ valid, mode, errors, warnings, changes, author, sha, zone: config.zone, autoMerge });
+  let holds = [];
+  if (valid && !isMaintainer) {
+    try {
+      holds = await holdReasons({ changes, base, zone: config.zone, accountAgeDays: (Date.now() - created) / 86_400_000 });
+    } catch (e) {
+      holds = [{ name: null, message: `the automatic risk check failed: ${e.message}` }];
+    }
+  }
+  const report = renderReport({ valid, mode, errors, warnings, changes, author, sha, zone: config.zone, autoMerge, holds });
   writeFileSync('pr-report.md', `${report}\n`);
   appendSummary(report);
   for (const e of errors.slice(0, MAX_LISTED)) annotate('error', e.message, e.name ? `domains/${e.name}.json` : undefined);
@@ -274,6 +324,7 @@ async function main() {
   setOutput('valid', String(valid));
   setOutput('mode', mode);
   setOutput('sha', sha);
+  setOutput('hold', String(holds.length > 0));
   process.exit(valid ? 0 : 1);
 }
 

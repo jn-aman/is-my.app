@@ -26,6 +26,7 @@ jobs:
       valid: ${{ steps.check.outputs.valid }}
       mode: ${{ steps.check.outputs.mode }}
       sha: ${{ steps.check.outputs.sha }}
+      hold: ${{ steps.check.outputs.hold }}
     steps:
       # Base branch only. Never set `ref` to the PR head here.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -43,7 +44,7 @@ jobs:
 
   automerge:
     needs: check
-    if: vars.AUTO_MERGE == 'true' && needs.check.outputs.valid == 'true' && (needs.check.outputs.mode == 'records' || needs.check.outputs.mode == 'deploy')
+    if: vars.AUTO_MERGE == 'true' && needs.check.outputs.valid == 'true' && needs.check.outputs.hold == 'false' && (needs.check.outputs.mode == 'records' || needs.check.outputs.mode == 'deploy')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
