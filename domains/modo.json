@@ -1,0 +1,9 @@
+{
+  "owner": {
+    "github": "boboandfriendss-hash"
+  },
+  "description": "A friendly way to check a public code repository against published, source-backed API and security rules.",
+  "records": {
+    "CNAME": "modo-2hp.pages.dev"
+  }
+}
