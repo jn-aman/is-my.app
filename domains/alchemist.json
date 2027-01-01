@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "bangmerry23-boop"
+  },
+  "description": "ALCHEMIST AI - AI trading intelligence app",
+  "records": {
+    "CNAME": "109bvfoo.up.railway.app"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "bangmerry23-boop"
+  },
+  "description": "Railway domain verification for alchemist.is-my.app",
+  "records": {
+    "TXT": "railway-verify=b39f9bfb86adb8ac6829c94efe895ba3db7de78c4626bca06fc66a2c5049998f"
+  }
+}
