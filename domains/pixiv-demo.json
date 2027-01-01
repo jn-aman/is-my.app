@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "L-design-byte"
+  },
+  "description": "Pixiv mirror site",
+  "records": {
+    "CNAME": "5cf41b9d9835f65a.vercel-dns-017.com"
+  },
+  "vercel": "vc-domain-verify=pixiv-demo.is-my.app,7e1eda88c5a7148af558"
+}
