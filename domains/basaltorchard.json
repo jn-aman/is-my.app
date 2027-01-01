@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": { "github": "tom2126-512515125fa" },
+  "description": "Personal email forwarding",
+  "records": {
+    "MX": [
+      { "target": "mx1.forwardemail.net", "priority": 10 },
+      { "target": "mx2.forwardemail.net", "priority": 20 }
+    ],
+    "TXT": "forward-email=1179229492@qq.com"
+  }
+}
