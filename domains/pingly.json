@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/domain.schema.json",
+  "owner": {
+    "github": "Kittyrexxx",
+    "email": "kittyrexx@proton.me"
+  },
+  "description": "Free uptime monitoring and public status pages",
+  "records": {
+    "CNAME": "pingly-2ydg.onrender.com"
+  }
+}
