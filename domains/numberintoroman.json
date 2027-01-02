@@ -1,0 +1,11 @@
+{
+  "owner": {
+    "github": "numberintoroman"
+  },
+  "deploy": {
+    "repo": "https://github.com/numberintoroman/number-into-roman-dec29",
+    "branch": "main",
+    "build": "",
+    "output": "."
+  }
+}
