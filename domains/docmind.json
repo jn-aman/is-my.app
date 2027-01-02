@@ -2,6 +2,6 @@
   "$schema": "../schema/domain.schema.json",
   "owner": { "github": "brotherss939-dotcom" },
   "description": "DocMind Agent - AI document intelligence workspace",
-  "records": { "CNAME": "63bc9865ec89074f.vercel-dns-017.com" },
+  "records": { "CNAME": "docmind-olive.vercel.app" },
   "vercel": "vc-domain-verify=docmind.is-my.app,7f9afa7127ea24a65d65"
 }
